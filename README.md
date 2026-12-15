@@ -1,121 +1,166 @@
-# globalink
+# GlobaLink
 
-A new Flutter project.
+> A social discovery and language exchange application built with Flutter.
 
-## Getting Started
+## Overview
 
-# GlobaLink 🌍
+GlobaLink is a Flutter application for meeting people who share the same interests, vibes and languages. It combines swipe-based discovery, conversations, friendships and language exchange in five main tabs.
 
-GlobaLink est une application mobile de rencontres et de socialisation multilingue développée entièrement en Flutter. L'objectif est de mettre en relation des personnes partageant les mêmes vibes, langues ou centres d'intérêt, sans utiliser de base de données, Firebase ou tout autre système de stockage de données.
+The project is a front-end prototype: profiles, conversations and sign-in are simulated with local sample data, and no remote service is connected.
 
-## ✨ Fonctionnalités
+## Project Objectives
 
-### 🚀 Expérience utilisateur
-- **Écran Splash animé** avec logo et slogan sur fond coloré moderne
-- **Authentification Google** simplifiée sans formulaire email/mot de passe
-- **Géolocalisation** pour découvrir des profils à proximité
-- **Interface moderne** avec animations fluides et design cohérent
+- Help people connect across languages and cultures.
+- Encourage language exchange through compatible profiles.
+- Offer an engaging, animated discovery experience.
+- Demonstrate a complete social application interface in Flutter.
 
-### 📱 Navigation principale (5 onglets)
-1. **Discuter** - Conversations avec filtres par statut et favoris
-2. **Spotlight** - Profils mis en avant et Super Likes reçus
-3. **Swipe** - Pile de profils avec Like, Pass et Super Like
-4. **Amis** - Demandes en attente et gestion des amitiés
-5. **Mon profil** - Édition complète du profil utilisateur
+## Features
 
-### 🎯 Fonctionnalités de découverte
-- **Filtres de base** : genre, âge, distance, vibe, échange linguistique
-- **Filtres premium** : âge étendu, pays, utilisateurs vérifiés uniquement
-- **Système de matching** inspiré de Tinder avec Super Likes
-- **Échanges linguistiques** basés sur les langues parlées/apprises
+### Discovery
 
-### 💎 Modèle freemium
-- **Spotlight** - Mise en avant des profils (1 Super Like + déblocage à 100$)
-- **Ad-Free** - Suppression des publicités (99$)
-- **Plan premium** - Accès à toutes les fonctionnalités
+- Swipe deck with like, pass and Super Like actions
+- Filters for gender, age, distance, vibe, language and country
+- Spotlight tab for highlighted profiles
 
-### 🔧 Paramètres et sécurité
-- Mode invisible ("Me montrer dans les swipes")
-- Gestion du compte (vérification, suspension, déconnexion)
-- Notifications push personnalisables
-- Module de traduction intégré aux messages
-- Fonctionnalités de sécurité (signalement, conseils)
+### Social
 
-## 🛠️ Technologies utilisées
+- Conversation list with filters and favourites
+- Chat detail screen
+- Friends tab with requests and online status
 
-- **Flutter** - Framework de développement mobile
-- **Google Sign-In** - Authentification utilisateur
-- **Geolocator** - Géolocalisation et services de position
-- **Provider** - Gestion d'état
-- **Google Fonts** - Typographie moderne
-- **Lottie** - Animations avancées
-- **Card Swiper** - Interface de swipe pour les profils
+### Profile and Settings
 
-## 📦 Installation
+- Profile editing with a completion score and photo grid
+- Photo viewer with deletion
+- Location screen based on the device position
+- Privacy, account and legal settings
 
-1. Clonez le repository :
+### Presentation
+
+- Animated splash screen
+- Animated background gallery available from the demo route
+
+## Technologies Used
+
+| Technology | Usage |
+|---|---|
+| Flutter | Cross-platform UI framework (Material Design) |
+| Dart `^3.6.1` | Programming language |
+| flutter_card_swiper | Swipeable profile deck |
+| geolocator and geocoding | Device position and place names |
+| google_fonts | Inter typography |
+
+`google_sign_in`, `provider`, `lottie`, `image_picker`, `cached_network_image`, `intl`, `shared_preferences` and `url_launcher` are also declared in `pubspec.yaml` but are not imported by the current code.
+
+## UI/UX Design
+
+The interface uses a vibrant modern palette of indigo `#6366F1`, pink `#EC4899`, violet `#8B5CF6` and green `#10B981`, set in the Inter typeface. Custom-painted particles, geometric shapes and waves bring the backgrounds to life. Interface text currently mixes English and French.
+
+## Project Architecture
+
+The application follows a simple layered layout: constants, data models, screens and shared widgets. Navigation uses named routes for authentication, location, the main tabs and the background demo. Screens hold their own state and sample data.
+
+## Installation
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart `^3.6.1`
+- Android Studio, Xcode or Chrome, depending on the target platform
+- Git
+
+### Setup
+
 ```bash
-git clone https://github.com/votre-username/globalink.git
-cd globalink
-```
-
-2. Installez les dépendances :
-```bash
+git clone https://github.com/dhiasaied/GlobaLink.git
+cd GlobaLink/GlobaLink
 flutter pub get
 ```
 
-3. Configurez Google Sign-In :
-   - Ajoutez votre `google-services.json` (Android) dans `android/app/`
-   - Ajoutez votre `GoogleService-Info.plist` (iOS) dans `ios/Runner/`
+## Getting Started
 
-4. Lancez l'application :
+List the available devices, then launch the app:
+
 ```bash
+flutter devices
 flutter run
 ```
 
-## 🎨 Design System
+Run it in the browser:
 
-L'application utilise un design system cohérent avec :
-- **Couleurs** : Palette moderne avec gradients
-- **Typographie** : Google Fonts (Inter)
-- **Composants** : Material Design 3
-- **Animations** : Transitions fluides et micro-interactions
+```bash
+flutter run -d chrome
+```
 
-## 📱 Exemple de profil utilisateur
+Create release builds:
 
-**Dhia (28 ans)** :
-- Score de complétude : 90%
-- Super Like reçu
-- Bio multilingue avec liens TikTok
-- Langues : Arabe (natif), Anglais (apprentissage)
-- Genres musicaux : Electronic, Hip-Hop, Jazz, World Music
-- Réseaux sociaux : TikTok @Devdhia, Instagram @DhiaEddineSaied
+```bash
+flutter build apk --release   # Android
+flutter build web --release   # Web
+```
 
-## 🌟 Points forts
+Check the code with the static analyzer:
 
-- **Sans base de données** - Aucun stockage local de données sensibles
-- **Multilingue** - Support de multiples langues et échanges linguistiques
-- **Géolocalisé** - Découverte basée sur la proximité
-- **Culture pop** - Intégration des réseaux sociaux et tendances
-- **Modèle freemium** - Monétisation équilibrée avec fonctionnalités gratuites
+```bash
+flutter analyze
+```
 
-## 📄 Licence
+## Project Structure
 
-Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+```text
+GlobaLink/
+├── assets/images/  # Friend, profile and story pictures
+├── lib/constants/  # Colours, texts and shared values
+├── lib/models/     # User, chat, match, friendship and filter models
+├── lib/screens/    # Application screens and tabs
+├── lib/widgets/    # Animated backgrounds and reusable components
+├── lib/main.dart   # Entry point and routes
+├── DEMO.md         # Demonstration notes
+└── test/           # Automated tests
+```
 
-## 🤝 Contribution
+## Configuration
 
-Les contributions sont les bienvenues ! N'hésitez pas à :
-1. Fork le projet
-2. Créer une branche pour votre fonctionnalité
-3. Commiter vos changements
-4. Pousser vers la branche
-5. Ouvrir une Pull Request
+No API key is needed to run the prototype. Device location requires the user to grant permission on the target platform. Enabling real Google sign-in would require platform credentials and code integration.
 
-## 📞 Support
+## Screenshots & Preview
 
-Pour toute question ou suggestion, contactez-nous à : support@globalink.app
+Screenshots have not been added to this repository yet. To preview the project, run it locally as described in [Getting Started](#getting-started).
 
----
+## Video Presentation
 
-**Made with ❤ by the GlobaLink team**
+No video presentation is currently available for this project.
+
+## Performance & Optimization
+
+- Long lists are built lazily with `ListView.builder`.
+- Animation controllers are disposed with their screens.
+- Profile pictures are bundled locally and need no network access.
+
+## Responsive Design
+
+Safe areas, flexible layouts and media queries adapt the interface to different screen sizes. The design is primarily intended for mobile devices.
+
+## Security
+
+Google sign-in is simulated and no personal data is sent to a server. Location access depends on the permission granted by the user. Premium options are interface elements only and process no payment.
+
+## Future Improvements
+
+- Integrate real authentication and user accounts.
+- Connect profiles, matches and messages to a back end.
+- Add live message translation.
+- Complete the localisation of the interface.
+- Add reporting and moderation tools.
+
+## Author
+
+**Dhia Eddine Saied** - Full Stack Developer and UI/UX Designer
+
+- GitHub: [@dhiasaied](https://github.com/dhiasaied)
+- LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia/)
+- TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
+
+## License
+
+© Dhia Eddine Saied — All Rights Reserved.
